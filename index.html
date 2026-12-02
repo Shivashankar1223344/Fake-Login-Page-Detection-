@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fake Login Page Detector</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="page">
+<header class="top"><div class="brand"><span class="shield">🛡</span> URL GUARD <span class="tag">CYBER SECURITY</span></div></header>
+<main class="hero">
+<div class="eyebrow">URL THREAT ANALYSIS</div>
+<h1>Check a link before<br><span>you trust it.</span></h1>
+<p class="subtitle">Analyze URLs for common phishing signals and suspicious patterns.</p>
+<form action="/check" method="POST" class="scan-form">
+<label for="url">Website URL</label>
+<div class="input-row"><input id="url" type="text" name="url" placeholder="https://example.com/login" required><button type="submit">Analyze URL <span>→</span></button></div>
+{% if error %}<div class="error">{{ error }}</div>{% endif %}
+</form>
+<div class="safe-note">🔒 URL-only analysis. Never enter passwords or open suspicious links to test them.</div>
+<section class="feature-grid">
+<div class="feature"><div class="feature-icon">01</div><h3>Risk scoring</h3><p>Get a score from 0 to 100 based on URL signals.</p></div>
+<div class="feature"><div class="feature-icon">02</div><h3>Pattern analysis</h3><p>Check domain structure, keywords, encoding and more.</p></div>
+<div class="feature"><div class="feature-icon">03</div><h3>Clear explanations</h3><p>See which checks passed and which need attention.</p></div>
+</section>
+</main>
+<footer>Educational project • Rule-based analysis • Not a guarantee of website safety</div>
+</body></html>

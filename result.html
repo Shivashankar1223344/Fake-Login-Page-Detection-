@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>URL Analysis Report</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body><div class="page"><header class="top"><div class="brand"><span class="shield">🛡</span> URL GUARD <span class="tag">SCAN REPORT</span></div></header>
+<main class="report">
+<a class="back" href="/">← New scan</a>
+<div class="report-head"><div class="eyebrow">ANALYSIS COMPLETE</div><h1>URL scan report</h1><p class="subtitle">Signals are based on URL structure only.</p></div>
+<div class="score-card {{ 'low' if result.score <= 30 else 'medium' if result.score <= 60 else 'high' }}">
+<div class="score-top"><div><div class="classification">{{ result.classification }}</div><div class="score-caption">Risk score</div></div><div class="score-number">{{ result.score }}<small>/100</small></div></div>
+<div class="meter"><div class="meter-fill" style="width: {{ result.score }}%"></div></div>
+<div class="meter-labels"><span>LOW</span><span>MODERATE</span><span>HIGH</span></div>
+</div>
+<section class="panel"><h2>URL details</h2><div class="detail-grid"><div><label>Domain</label><strong>{{ result.domain }}</strong></div><div><label>Protocol</label><strong>{{ result.scheme }}</strong></div><div><label>Path</label><strong class="path">{{ result.path }}</strong></div></div><div class="full-url"><label>Submitted URL</label><p>{{ result.url }}</p></div></section>
+<section class="panel"><h2>Security checks <span class="count">{{ result.checks|length }}</span></h2><div class="checks">
+{% for check in result.checks %}<div class="check-row"><span class="check-icon {{ check.status }}">{{ '✓' if check.status == 'pass' else '!' }}</span><div><strong>{{ check.label }}</strong><p>{{ check.detail }}</p></div><span class="status {{ check.status }}">{{ 'PASS' if check.status == 'pass' else 'REVIEW' }}</span></div>{% endfor %}
+</div></section>
+<div class="disclaimer">⚠️ A low score does not prove a website is legitimate. This detector uses simple rules and may produce false positives or false negatives.</div>
+</main><footer>Educational project • Rule-based analysis</footer></div></body></html>
